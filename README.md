@@ -74,13 +74,20 @@ All three kit examples pass (answers match the reference exactly):
 | ex2-edges | 15 | `1, -1, 2, 2, 1, 119, 119, 6, 9, -1, -1, 8, 16, 4, 40` | ~31 ms |
 | p1-practice | 40 | first five `110, 52, 185, 13, 8` | ~44 ms |
 
-Practice test in-process: ~11 ms for all 40 mazes (~212,000 cells).
+Practice test in-process: ~8 ms for all 40 mazes (~212,000 cells).
 Synthetic hidden-like batches (in-process, all correct): serpentine
-~18 ms, open ~6 ms, braided ~27 ms, dense ~9 ms. Three-case subprocess
-total: ~107 ms CPU (median of 3 runs); a do-nothing program measures
-~79 ms on the same machine, so the net is ~28 ms. For reference, the
+~10 ms, open ~5 ms, braided ~20 ms, dense ~6 ms. Three-case subprocess
+total: ~100 ms CPU (min of 5 runs); a do-nothing program measures
+~75 ms on the same machine, so the net is ~25 ms. For reference, the
 flat-grid BFS from the bounty rules takes ~74 ms per subprocess run on
 the practice test alone.
+
+v9 (this resubmit) is ~26% faster than the v1 that scored 52.1 ms on the
+dev leaderboard (rank 81/944): practice 9.6 -> 8.1 ms, serpentine
+16.5 -> 10.2 ms, braided 27.6 -> 20.3 ms in-process. Changes vs v1:
+walk-entry bit_count check every 4th level (16th after 4 checks),
+hoisted hwalk, per-row `free` cache + inlined walk-visited tests,
+vertical runs scanned up to 4 rows before the bit-parallel fallback.
 
 ## Files
 
